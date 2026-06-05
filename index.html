@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Juli Tarot — Личные консультации</title>
+  <meta name="description" content="Индивидуальные консультации Таро для женщин в период перемен. Обретите ясность и уверенность в сложных жизненных ситуациях.">
+  <meta name="theme-color" content="#1a0a1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Juli Tarot — Личные консультации">
+  <meta property="og:description" content="Обретите ясность, когда всё кажется запутанным. Индивидуальный подход, конфиденциальность, поддержка.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--ivory);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    :root {
+      --bg-deep: #1a0a1e;
+      --bg: #220e26;
+      --bg-elevated: #2c1230;
+      --bg-card: rgba(44, 18, 48, 0.85);
+      --ivory: #f5efe6;
+      --ivory-dim: rgba(245, 239, 230, 0.65);
+      --ivory-muted: rgba(245, 239, 230, 0.35);
+      --gold: #c9a84c;
+      --gold-light: #e0c572;
+      --gold-dim: rgba(201, 168, 76, 0.25);
+      --serif: 'Cormorant Garamond', serif;
+    }
+
+    /* ===== TYPE ===== */
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    .label {
+      font-family: var(--serif);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    /* ===== HERO — 65vh, not full screen ===== */
+    .hero {
+      min-height: 65svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 1.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(74,21,40,0.5) 0%, transparent 50%),
+        linear-gradient(180deg, transparent 30%, var(--bg-deep) 100%);
+      z-index: 1;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        url('/images/juli-reading-room.jpg') center top / cover no-repeat;
+      opacity: 0.55;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 80%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 80%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 360px; }
+    .hero h1 {
+      font-size: clamp(1.7rem, 7vw, 2.4rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ivory-dim);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 50px;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--bg-deep);
+    }
+    .btn-gold:active { transform: scale(0.97); }
+    .btn-wa { background: #25d366; color: #fff; }
+    .btn-tg { background: #2AABEE; color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory-dim);
+      border: 1px solid var(--ivory-muted);
+      font-size: 0.85rem;
+      padding: 0.65rem 1.2rem;
+    }
+    .btn-full { width: 100%; }
+
+    /* ===== SECTIONS — tight spacing ===== */
+    section {
+      padding: 2rem 1.25rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold-dim);
+      margin: 0 auto;
+    }
+
+    /* ===== ABOUT — ultra-compact ===== */
+    .about-body {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .about-portrait {
+      width: 80px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+    .about-text {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ivory-dim);
+    }
+    .about-text strong { color: var(--ivory); font-weight: 500; }
+
+    /* ===== TOPICS — inline chips ===== */
+    .topics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .topic-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 50px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--ivory-dim);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .topic-chip span { font-size: 1rem; }
+
+    /* ===== HOW IT WORKS — 3 lines ===== */
+    .steps-mini {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .step-mini {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem 0.4rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      border: 1px solid rgba(201,168,76,0.08);
+    }
+    .step-mini-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.4rem;
+      font-family: var(--serif);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .step-mini-title {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .step-mini-desc {
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+      line-height: 1.4;
+      font-weight: 300;
+    }
+
+    /* ===== PRICING — inline ===== */
+    .pricing-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .pricing-mini {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .pricing-mini.featured {
+      border-color: var(--gold-dim);
+      background: rgba(201,168,76,0.05);
+    }
+    .pricing-mini-name {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-mini-price {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+    .pricing-mini-desc {
+      font-size: 0.7rem;
+      color: var(--ivory-muted);
+      line-height: 1.4;
+      font-weight: 300;
+    }
+
+    /* ===== TESTIMONIAL — single quote ===== */
+    .testimonial-single {
+      background: var(--bg-card);
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 0.75rem;
+    }
+    .testimonial-q {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--ivory-dim);
+      margin-bottom: 0.6rem;
+    }
+    .testimonial-a {
+      font-size: 0.75rem;
+      color: var(--ivory-muted);
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      padding: 2.5rem 1.25rem 4rem;
+      text-align: center;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .final-portrait {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      margin-bottom: 1.25rem;
+      opacity: 0.75;
+      border: 2px solid var(--gold-dim);
+    }
+    .final-msg {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+    }
+    .final-sub {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--ivory-muted);
+      margin-bottom: 1.5rem;
+    }
+    .final-buttons {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+    .final-buttons .btn { flex: 1; max-width: 180px; }
+
+    /* ===== STICKY BOTTOM CTA ===== */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0.6rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, transparent, var(--bg-deep) 30%);
+      display: flex;
+      gap: 0.5rem;
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+    }
+    .sticky-cta.visible { transform: translateY(0); }
+    .sticky-cta .btn { flex: 1; padding: 0.75rem; font-size: 0.9rem; }
+
+    /* ===== FADE IN ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+
+    /* ===== DESKTOP ===== */
+    @media (min-width: 768px) {
+      section, .final-cta { max-width: 520px; }
+      .hero { min-height: 80vh; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero-content { max-width: 480px; }
+      .sticky-cta { display: none; }
+      .final-buttons .btn { min-width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content reveal">
+      <h1>Когда всё<br>кажется <em>запутанным</em></h1>
+      <p class="hero-sub">Индивидуальные консультации для женщин, которые ищут ясность в&nbsp;сложный период жизни</p>
+      <a href="https://wa.me/554888634141?text=Здравствуйте%2C%20Юли.%20Хочу%20записаться%20на%20консультацию" class="btn btn-gold btn-full">Начать диалог</a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section>
+    <div class="reveal">
+      <p class="label">О Юли</p>
+      <div class="about-body">
+        <img src="/images/juli-cards-hands.jpg" alt="Юли" class="about-portrait">
+        <div class="about-text">
+          <strong>Юли работает с Таро более 10 лет</strong> — но её сила не в картах. Она умеет слушать и находить то, что скрыто за страхами.<br><br>
+          Её клиенты — сильные женщины, оказавшиеся в&nbsp;моменте, когда привычные опоры перестали работать. Консультация — это <strong>разговор, после которого вы видите ситуацию иначе</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== TOPICS ===== -->
+  <section>
+    <div class="reveal">
+      <p class="label">С чем приходят</p>
+      <h2 class="section-title">Каждая ситуация уникальна.<br>Но чувства — знакомы.</h2>
+      <div class="topics-row">
+        <div class="topic-chip"><span>💔</span> Отношения</div>
+        <div class="topic-chip"><span>💼</span> Работа и деньги</div>
+        <div class="topic-chip"><span>🔀</span> Сложные решения</div>
+        <div class="topic-chip"><span>🌅</span> Переходы</div>
+        <div class="topic-chip"><span>🏠</span> Переезд</div>
+        <div class="topic-chip"><span>💭</span> Самоопределение</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section>
+    <div class="reveal">
+      <p class="label">Как это работает</p>
+      <div class="steps-mini">
+        <div class="step-mini">
+          <div class="step-mini-num">1</div>
+          <div class="step-mini-title">Вы пишете</div>
+          <div class="step-mini-desc">WhatsApp или Telegram, кратко о ситуации</div>
+        </div>
+        <div class="step-mini">
+          <div class="step-mini-num">2</div>
+          <div class="step-mini-title">Юли готовится</div>
+          <div class="step-mini-desc">Настраивается на ваш запрос</div>
+        </div>
+        <div class="step-mini">
+          <div class="step-mini-num">3</div>
+          <div class="step-mini-title">Ясность</div>
+          <div class="step-mini-desc">45–60 мин онлайн, с рекомендациями</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== PRICING ===== -->
+  <section>
+    <div class="reveal">
+      <p class="label">Консультации</p>
+      <div class="pricing-row">
+        <div class="pricing-mini">
+          <div class="pricing-mini-name">Знакомство</div>
+          <div class="pricing-mini-price">Бесплатно</div>
+          <div class="pricing-mini-desc">Короткий обмен сообщениями, без обязательств</div>
+        </div>
+        <div class="pricing-mini featured">
+          <div class="pricing-mini-name">Консультация</div>
+          <div class="pricing-mini-price">По запросу</div>
+          <div class="pricing-mini-desc">45–60 мин, полный расклад, рекомендации</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section>
+    <div class="reveal">
+      <p class="label">Отзывы</p>
+      <div class="testimonial-single">
+        <p class="testimonial-q">«Впервые за полгода я плакала не от бессилия, а от облегчения. Юли не говорит "что будет". Она помогает увидеть то, что ты уже знаешь, но боишься признать.»</p>
+        <p class="testimonial-a">— Марина, 38 лет · Берлин</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final-cta">
+    <div class="reveal">
+      <img src="/images/juli-herbs.jpg" alt="Юли" class="final-portrait">
+      <p class="final-msg">Не обязательно знать все ответы.<br>Достаточно задать правильный вопрос.</p>
+      <p class="final-sub">Напишите Юли — просто начните разговор</p>
+      <div class="final-buttons">
+        <a href="https://wa.me/554888634141?text=Здравствуйте%2C%20Юли.%20Хочу%20записаться%20на%20консультацию" class="btn btn-wa">WhatsApp</a>
+        <a href="https://t.me/Iuliia_travel_tur" class="btn btn-tg">Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STICKY BOTTOM BAR ===== -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="https://wa.me/554888634141" class="btn btn-wa">WhatsApp</a>
+    <a href="https://t.me/Iuliia_travel_tur" class="btn btn-tg">Telegram</a>
+  </div>
+
+  <script>
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Sticky CTA appears after hero
+    const sticky = document.getElementById('stickyCta');
+    const hero = document.querySelector('.hero');
+    const heroObs = new IntersectionObserver(([e]) => {
+      sticky.classList.toggle('visible', !e.isIntersecting);
+    }, { threshold: 0.3 });
+    heroObs.observe(hero);
+  </script>
+</body>
+</html>
