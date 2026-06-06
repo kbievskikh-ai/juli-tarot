@@ -2,508 +2,1354 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Juli Tarot — Личные консультации</title>
-  <meta name="description" content="Индивидуальные консультации Таро для женщин в период перемен. Обретите ясность и уверенность в сложных жизненных ситуациях.">
-  <meta name="theme-color" content="#1a0a1e">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta property="og:title" content="Juli Tarot — Личные консультации">
-  <meta property="og:description" content="Обретите ясность, когда всё кажется запутанным. Индивидуальный подход, конфиденциальность, поддержка.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juli Tarot — Таро как инструмент ясности</title>
+  <meta name="description" content="Личные консультации Juli — таро как зеркало. Не для предсказаний — для понимания. Индивидуальный разбор, фотографии расклада, голосовые сообщения.">
+  <meta property="og:title" content="Juli Tarot — Таро как инструмент ясности">
+  <meta property="og:description" content="Иногда нам нужен не совет. Нам нужен человек, который поможет услышать себя.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="emblem.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="emblem.png">
+  <link rel="apple-touch-icon" href="emblem.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deepest: #120809;
+      --bg-deep: #1B0B0D;
+      --bg-mid: #220E12;
+      --bg-card: #2A1518;
+      --bg-card-hover: #331A1E;
+      --gold: #C9A84C;
+      --gold-light: #E0C572;
+      --champagne: #D4B896;
+      --champagne-light: #E8D5BC;
+      --ivory: #F5EDE0;
+      --text: #F5EDE0;
+      --text-dim: #B8A99A;
+      --text-muted: #7A6E63;
+      --border: #3D2025;
+      --border-gold: #4A3520;
+    }
+
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg-deep);
-      color: var(--ivory);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg-deepest);
+      color: var(--text);
       overflow-x: hidden;
-      line-height: 1.5;
-    }
-    :root {
-      --bg-deep: #1a0a1e;
-      --bg: #220e26;
-      --bg-elevated: #2c1230;
-      --bg-card: rgba(44, 18, 48, 0.85);
-      --ivory: #f5efe6;
-      --ivory-dim: rgba(245, 239, 230, 0.65);
-      --ivory-muted: rgba(245, 239, 230, 0.35);
-      --gold: #c9a84c;
-      --gold-light: #e0c572;
-      --gold-dim: rgba(201, 168, 76, 0.25);
-      --serif: 'Cormorant Garamond', serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.8;
     }
 
-    /* ===== TYPE ===== */
-    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
-    .label {
-      font-family: var(--serif);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-    }
-
-    /* ===== HERO — 65vh, not full screen ===== */
-    .hero {
-      min-height: 65svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0 1.25rem 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
+    body::before {
       content: '';
-      position: absolute;
+      position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 80%, rgba(74,21,40,0.5) 0%, transparent 50%),
-        linear-gradient(180deg, transparent 30%, var(--bg-deep) 100%);
+        linear-gradient(180deg, var(--bg-deepest) 0%, var(--bg-deep) 30%, var(--bg-mid) 70%, var(--bg-deepest) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
       z-index: 1;
     }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        url('./images/juli-reading-room.jpg') center top / cover no-repeat;
-      opacity: 0.55;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 80%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 80%);
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 360px; }
-    .hero h1 {
-      font-size: clamp(1.7rem, 7vw, 2.4rem);
-      font-weight: 600;
-      font-style: italic;
-      line-height: 1.15;
-      margin-bottom: 0.6rem;
-    }
-    .hero h1 em { color: var(--gold); font-style: normal; }
-    .hero-sub {
-      font-size: 0.9rem;
-      font-weight: 300;
-      color: var(--ivory-dim);
-      margin-bottom: 1.5rem;
-      line-height: 1.5;
-    }
 
-    /* ===== BUTTONS ===== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.85rem 1.6rem;
-      border-radius: 50px;
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: var(--bg-deep);
-    }
-    .btn-gold:active { transform: scale(0.97); }
-    .btn-wa { background: #25d366; color: #fff; }
-    .btn-tg { background: #2AABEE; color: #fff; }
-    .btn-outline {
-      background: transparent;
-      color: var(--ivory-dim);
-      border: 1px solid var(--ivory-muted);
-      font-size: 0.85rem;
-      padding: 0.65rem 1.2rem;
-    }
-    .btn-full { width: 100%; }
-
-    /* ===== SECTIONS — tight spacing ===== */
-    section {
-      padding: 2rem 1.25rem;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-    .section-title {
-      font-size: clamp(1.25rem, 5.5vw, 1.6rem);
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-    .divider {
-      width: 40px;
-      height: 1px;
-      background: var(--gold-dim);
-      margin: 0 auto;
-    }
-
-    /* ===== ABOUT — ultra-compact ===== */
-    .about-body {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-    .about-portrait {
-      width: 80px;
-      height: 100px;
-      object-fit: cover;
-      border-radius: 8px;
-      opacity: 0.8;
-      flex-shrink: 0;
-    }
-    .about-text {
-      font-size: 0.88rem;
-      font-weight: 300;
-      line-height: 1.6;
-      color: var(--ivory-dim);
-    }
-    .about-text strong { color: var(--ivory); font-weight: 500; }
-
-    /* ===== TOPICS — inline chips ===== */
-    .topics-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-    .topic-chip {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--bg-card);
-      border: 1px solid rgba(201,168,76,0.1);
-      border-radius: 50px;
-      padding: 0.6rem 1rem;
-      font-size: 0.85rem;
+    h1, h2, h3, h4, h5 {
+      font-family: 'Cormorant Garamond', serif;
       font-weight: 400;
-      color: var(--ivory-dim);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .topic-chip span { font-size: 1rem; }
-
-    /* ===== HOW IT WORKS — 3 lines ===== */
-    .steps-mini {
-      display: flex;
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-    .step-mini {
-      flex: 1;
-      text-align: center;
-      padding: 0.75rem 0.4rem;
-      background: var(--bg-card);
-      border-radius: 10px;
-      border: 1px solid rgba(201,168,76,0.08);
-    }
-    .step-mini-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--gold-dim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 0.4rem;
-      font-family: var(--serif);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--gold);
-    }
-    .step-mini-title {
-      font-family: var(--serif);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-    .step-mini-desc {
-      font-size: 0.72rem;
-      color: var(--ivory-muted);
-      line-height: 1.4;
-      font-weight: 300;
+      line-height: 1.2;
     }
 
-    /* ===== PRICING — inline ===== */
-    .pricing-row {
-      display: flex;
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-    .pricing-mini {
-      flex: 1;
-      background: var(--bg-card);
-      border: 1px solid rgba(201,168,76,0.08);
-      border-radius: 10px;
-      padding: 0.85rem;
-      text-align: center;
-    }
-    .pricing-mini.featured {
-      border-color: var(--gold-dim);
-      background: rgba(201,168,76,0.05);
-    }
-    .pricing-mini-name {
-      font-family: var(--serif);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-    .pricing-mini-price {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--gold);
-      margin-bottom: 0.25rem;
-    }
-    .pricing-mini-desc {
+    .section-label {
+      font-family: 'Inter', sans-serif;
       font-size: 0.7rem;
-      color: var(--ivory-muted);
-      line-height: 1.4;
-      font-weight: 300;
-    }
-
-    /* ===== TESTIMONIAL — single quote ===== */
-    .testimonial-single {
-      background: var(--bg-card);
-      border: 1px solid rgba(201,168,76,0.08);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-top: 0.75rem;
-    }
-    .testimonial-q {
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-style: italic;
-      line-height: 1.6;
-      color: var(--ivory-dim);
-      margin-bottom: 0.6rem;
-    }
-    .testimonial-a {
-      font-size: 0.75rem;
-      color: var(--ivory-muted);
-    }
-
-    /* ===== FINAL CTA ===== */
-    .final-cta {
-      padding: 2.5rem 1.25rem 4rem;
-      text-align: center;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-    .final-portrait {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      margin-bottom: 1.25rem;
-      opacity: 0.75;
-      border: 2px solid var(--gold-dim);
-    }
-    .final-msg {
-      font-family: var(--serif);
-      font-size: clamp(1.15rem, 4.5vw, 1.4rem);
-      font-style: italic;
-      line-height: 1.4;
-      margin-bottom: 0.4rem;
-    }
-    .final-sub {
-      font-size: 0.82rem;
-      font-weight: 300;
-      color: var(--ivory-muted);
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
       margin-bottom: 1.5rem;
+      opacity: 0.8;
     }
-    .final-buttons {
-      display: flex;
-      gap: 0.75rem;
-      justify-content: center;
-    }
-    .final-buttons .btn { flex: 1; max-width: 180px; }
 
-    /* ===== STICKY BOTTOM CTA ===== */
-    .sticky-cta {
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+      opacity: 0.4;
+    }
+
+    /* ============ NAVIGATION ============ */
+    .nav {
       position: fixed;
-      bottom: 0;
+      top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 0.6rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom));
-      background: linear-gradient(180deg, transparent, var(--bg-deep) 30%);
+      padding: 1.5rem 2rem;
+      transition: all 0.5s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(18, 8, 9, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-logo img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--text);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 400 !important;
+      transition: all 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg-deepest) !important;
+    }
+
+    .nav-mobile-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(18, 8, 9, 0.97);
+        backdrop-filter: blur(20px);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+      }
+      .hero-visual { order: -1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.8rem;
+      color: var(--ivory);
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--champagne);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-buttons { justify-content: center; }
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+      height: 85vh;
+    }
+
+    .hero-visual video,
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201, 168, 76, 0.1);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
       gap: 0.5rem;
-      transform: translateY(100%);
-      transition: transform 0.35s ease;
+      padding: 1rem 2.2rem;
+      border-radius: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.02em;
     }
-    .sticky-cta.visible { transform: translateY(0); }
-    .sticky-cta .btn { flex: 1; padding: 0.75rem; font-size: 0.9rem; }
 
-    /* ===== FADE IN ===== */
-    .reveal {
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--bg-deepest);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 4px 30px rgba(201, 168, 76, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold-outline:hover {
+      background: var(--gold);
+      color: var(--bg-deepest);
+    }
+
+    /* ============ ABOUT ============ */
+    .about {
+      padding: 8rem 0;
+      background: var(--bg-deep);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image { order: -1; }
+    }
+
+    .about-image {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: saturate(0.9);
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201, 168, 76, 0.1);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text .highlight {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .about-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    .about-quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2.5rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--champagne-light);
+      line-height: 1.6;
+    }
+
+    /* ============ LIFE QUESTIONS ============ */
+    .life-questions {
+      padding: 8rem 0;
+      background: var(--bg-mid);
+    }
+
+    .questions-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .questions-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 900px) {
+      .questions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .questions-grid { grid-template-columns: 1fr; }
+    }
+
+    .question-card {
+      background: rgba(42, 21, 24, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.8rem;
+      transition: all 0.4s ease;
+      cursor: default;
+    }
+
+    .question-card:hover {
+      border-color: var(--border-gold);
+      background: rgba(51, 26, 30, 0.8);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .question-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .question-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .question-card p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .tools-note {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .tarot-note {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 0;
+      padding-top: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* ============ HOW WE WORK ============ */
+    .how-it-works {
+      padding: 8rem 0;
+      background: var(--bg-deep);
+    }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .process-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .process-steps {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding: 2.5rem 0;
+      position: relative;
+    }
+
+    .process-step:not(:last-child) {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      font-weight: 300;
+      opacity: 0.4;
+      line-height: 1;
+    }
+
+    .process-step-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .process-step-tag {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .process-step-content p {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .process-step {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .process-step-number {
+        font-size: 2rem;
+      }
+    }
+
+    /* ============ TESTIMONIALS ============ */
+    .testimonials {
+      padding: 8rem 0;
+      background: var(--bg-mid);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    .testimonial-card {
+      background: rgba(42, 21, 24, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 2rem;
+      width: 40px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 0 0 3px 3px;
+      opacity: 0.4;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 500;
+      font-family: 'Cormorant Garamond', serif;
+      flex-shrink: 0;
+    }
+
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .testimonial-name {
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .testimonial-location {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ============ CONSULTATIONS ============ */
+    .consultations {
+      padding: 8rem 0;
+      background: var(--bg-deep);
+    }
+
+    .consultations-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .consultations-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .consultations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .consultations-grid { grid-template-columns: 1fr; max-width: 480px; }
+    }
+
+    .consultation-card {
+      background: rgba(42, 21, 24, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .consultation-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .consultation-card.featured {
+      border-color: var(--gold);
+      background: rgba(51, 26, 30, 0.7);
+      position: relative;
+    }
+
+    .consultation-card.featured::before {
+      content: 'Основной формат';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--bg-deepest);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .consultation-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .consultation-card .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .consultation-card .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .consultation-card .features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .consultation-card .features li {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.7;
+      padding: 0.35rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .consultation-card .features li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+
+    .consultation-card .description {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .consultation-card .btn {
+      width: 100%;
+      justify-content: center;
+      font-size: 1rem;
+      padding: 0.8rem 1.5rem;
+    }
+
+    /* ============ DECORATIVE DIVIDER ============ */
+    .divider {
+      padding: 6rem 0 4rem;
+      background: var(--bg-deep);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .divider-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .divider-line {
+      width: 80px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.3;
+    }
+
+    .divider-ornament {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      opacity: 0.5;
+      line-height: 1;
+    }
+
+    /* ============ BOOKING ============ */
+    .booking {
+      padding: 8rem 0;
+      background: var(--bg-deepest);
+      text-align: center;
+    }
+
+    .booking-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .booking-content .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .booking-content .section-subtitle {
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .booking-channels {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-channels .btn {
+      min-width: 160px;
+    }
+
+    .booking-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ============ FINAL SECTION ============ */
+    .final {
+      padding: 6rem 0 8rem;
+      background: var(--bg-deep);
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .final-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .final-image { order: -1; max-width: 400px; margin: 0 auto; }
+    }
+
+    .final-image {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .final-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: saturate(0.9);
+    }
+
+    .final-image-logo {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      width: 48px;
+      height: 48px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .final-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.3;
+      color: var(--ivory);
+      margin-bottom: 2rem;
+    }
+
+    .final-message em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .final-sub {
+      font-size: 1rem;
+      color: var(--text-dim);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      padding: 4rem 0;
+      background: var(--bg-deepest);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ============ FADE-IN ANIMATION ============ */
+    .fade-in {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .reveal.on { opacity: 1; transform: translateY(0); }
 
-    /* ===== DESKTOP ===== */
-    @media (min-width: 768px) {
-      section, .final-cta { max-width: 520px; }
-      .hero { min-height: 80vh; }
-      .hero h1 { font-size: 2.8rem; }
-      .hero-content { max-width: 480px; }
-      .sticky-cta { display: none; }
-      .final-buttons .btn { min-width: 180px; }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section[id] {
+      scroll-margin-top: 80px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-content reveal">
-      <h1>Когда всё<br>кажется <em>запутанным</em></h1>
-      <p class="hero-sub">Индивидуальные консультации для женщин, которые ищут ясность в&nbsp;сложный период жизни</p>
-      <a href="https://wa.me/554888634141?text=Здравствуйте%2C%20Юли.%20Хочу%20записаться%20на%20консультацию" class="btn btn-gold btn-full">Начать диалог</a>
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><img src="emblem.png" alt=""><span class="nav-logo-text">Juli Tarot</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">Обо мне</a>
+      <a href="#questions">С чем работаю</a>
+      <a href="#process">Как это работает</a>
+      <a href="#consultations">Консультации</a>
+      <a href="#booking" class="nav-cta">Записаться</a>
     </div>
-  </section>
-
-  <!-- ===== ABOUT ===== -->
-  <section>
-    <div class="reveal">
-      <p class="label">О Юли</p>
-      <div class="about-body">
-        <img src="./images/juli-cards-hands.jpg" alt="Юли" class="about-portrait">
-        <div class="about-text">
-          <strong>Юли работает с Таро более 10 лет</strong> — но её сила не в картах. Она умеет слушать и находить то, что скрыто за страхами.<br><br>
-          Её клиенты — сильные женщины, оказавшиеся в&nbsp;моменте, когда привычные опоры перестали работать. Консультация — это <strong>разговор, после которого вы видите ситуацию иначе</strong>.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ===== TOPICS ===== -->
-  <section>
-    <div class="reveal">
-      <p class="label">С чем приходят</p>
-      <h2 class="section-title">Каждая ситуация уникальна.<br>Но чувства — знакомы.</h2>
-      <div class="topics-row">
-        <div class="topic-chip"><span>💔</span> Отношения</div>
-        <div class="topic-chip"><span>💼</span> Работа и деньги</div>
-        <div class="topic-chip"><span>🔀</span> Сложные решения</div>
-        <div class="topic-chip"><span>🌅</span> Переходы</div>
-        <div class="topic-chip"><span>🏠</span> Переезд</div>
-        <div class="topic-chip"><span>💭</span> Самоопределение</div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ===== HOW IT WORKS ===== -->
-  <section>
-    <div class="reveal">
-      <p class="label">Как это работает</p>
-      <div class="steps-mini">
-        <div class="step-mini">
-          <div class="step-mini-num">1</div>
-          <div class="step-mini-title">Вы пишете</div>
-          <div class="step-mini-desc">WhatsApp или Telegram, кратко о ситуации</div>
-        </div>
-        <div class="step-mini">
-          <div class="step-mini-num">2</div>
-          <div class="step-mini-title">Юли готовится</div>
-          <div class="step-mini-desc">Настраивается на ваш запрос</div>
-        </div>
-        <div class="step-mini">
-          <div class="step-mini-num">3</div>
-          <div class="step-mini-title">Ясность</div>
-          <div class="step-mini-desc">45–60 мин онлайн, с рекомендациями</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ===== PRICING ===== -->
-  <section>
-    <div class="reveal">
-      <p class="label">Консультации</p>
-      <div class="pricing-row">
-        <div class="pricing-mini">
-          <div class="pricing-mini-name">Знакомство</div>
-          <div class="pricing-mini-price">Бесплатно</div>
-          <div class="pricing-mini-desc">Короткий обмен сообщениями, без обязательств</div>
-        </div>
-        <div class="pricing-mini featured">
-          <div class="pricing-mini-name">Консультация</div>
-          <div class="pricing-mini-price">По запросу</div>
-          <div class="pricing-mini-desc">45–60 мин, полный расклад, рекомендации</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ===== TESTIMONIAL ===== -->
-  <section>
-    <div class="reveal">
-      <p class="label">Отзывы</p>
-      <div class="testimonial-single">
-        <p class="testimonial-q">«Впервые за полгода я плакала не от бессилия, а от облегчения. Юли не говорит "что будет". Она помогает увидеть то, что ты уже знаешь, но боишься признать.»</p>
-        <p class="testimonial-a">— Марина, 38 лет · Берлин</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- ===== FINAL CTA ===== -->
-  <section class="final-cta">
-    <div class="reveal">
-      <img src="./images/juli-herbs.jpg" alt="Юли" class="final-portrait">
-      <p class="final-msg">Не обязательно знать все ответы.<br>Достаточно задать правильный вопрос.</p>
-      <p class="final-sub">Напишите Юли — просто начните разговор</p>
-      <div class="final-buttons">
-        <a href="https://wa.me/554888634141?text=Здравствуйте%2C%20Юли.%20Хочу%20записаться%20на%20консультацию" class="btn btn-wa">WhatsApp</a>
-        <a href="https://t.me/Iuliia_travel_tur" class="btn btn-tg">Telegram</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== STICKY BOTTOM BAR ===== -->
-  <div class="sticky-cta" id="stickyCta">
-    <a href="https://wa.me/554888634141" class="btn btn-wa">WhatsApp</a>
-    <a href="https://t.me/Iuliia_travel_tur" class="btn btn-tg">Telegram</a>
+    <button class="nav-mobile-btn" id="navBtn" aria-label="Меню">☰</button>
   </div>
+</nav>
 
-  <script>
-    // Reveal on scroll
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <h1>Иногда нам нужен не совет.<br>Нам нужен человек, который поможет <em>услышать себя.</em></h1>
+      <p class="hero-sub">Спокойный разговор, который помогает увидеть ситуацию яснее.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn btn-gold">Записаться на разговор</a>
+        <a href="#about" class="btn btn-outline">Узнать больше</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <video autoplay muted loop playsinline>
+        <source src="images/juli-hero-video-new.mp4" type="video/mp4">
+      </video>
+      <img src="images/juli-chair.jpg" alt="Juli — личная консультация">
+    </div>
+  </div>
+</section>
 
-    // Sticky CTA appears after hero
-    const sticky = document.getElementById('stickyCta');
-    const hero = document.querySelector('.hero');
-    const heroObs = new IntersectionObserver(([e]) => {
-      sticky.classList.toggle('visible', !e.isIntersecting);
-    }, { threshold: 0.3 });
-    heroObs.observe(hero);
-  </script>
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid fade-in">
+      <div class="about-image">
+        <img src="images/juli-window-smile.jpg" alt="Juli">
+      </div>
+      <div class="about-text">
+        <span class="about-name">Обо мне</span>
+        <h2 class="section-title">Таро как зеркало.<br>Не для предсказаний — для понимания.</h2>
+        <div class="gold-line"></div>
+        <p class="highlight">Для меня карты никогда не были способом заглянуть в будущее. Они помогают увидеть то, что уже происходит внутри нас, но остаётся незамеченным.</p>
+        <p>Таро — это язык, на котором мы разговариваем с тем, что уже живёт внутри вас. Карты не отвечают — они подсвечивают. Они не решают за вас — они помогают вам увидеть ситуацию с другой стороны.</p>
+        <p>Сейчас я живу в Бразилии, но все мои сессии — на русском. Потому что самые глубокие разговоры случаются на родном языке. Мои клиенты — из разных стран, но каждый раз это одно и то же: вы пишете мне, я делаю расклад, записываю голосовые сообщения, и вы получаете ясность.</p>
+        <blockquote class="about-quote">
+          Я не обещаю чудес. Я обещаю честность. Если карты молчат — я так и скажу. Если ответ неприятный — я не стану его смягчать. Но всегда буду рядом, пока вы его проживаете.
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIFE QUESTIONS ============ -->
+<section class="life-questions" id="questions">
+  <div class="container">
+    <div class="questions-header fade-in">
+      <span class="section-label">С чем ко мне приходят</span>
+      <h2 class="section-title">Жизненные вопросы</h2>
+      <p class="section-subtitle">Люди приходят не за магией. Они приходят за ясностью в моменты, когда не знают, куда двигаться дальше.</p>
+    </div>
+    <div class="questions-grid fade-in">
+      <div class="question-card">
+        <span class="question-icon">♡</span>
+        <h3>Отношения и любовь</h3>
+        <p>Почему я выбираю не тех людей? Стоит ли оставаться? Как построить отношения, в которых я чувствую себя живой?</p>
+      </div>
+      <div class="question-card">
+        <span class="question-icon">◈</span>
+        <h3>Работа и деньги</h3>
+        <p>Я на своём месте? Почему деньги не приходят, хотя я стараюсь? Стоит ли менять всё и начать заново?</p>
+      </div>
+      <div class="question-card">
+        <span class="question-icon">⬡</span>
+        <h3>Трудные решения</h3>
+        <p>Два пути — и оба страшные. Или оба привлекательные. Как выбрать, когда голова не решает?</p>
+      </div>
+      <div class="question-card">
+        <span class="question-icon">⟐</span>
+        <h3>Жизненные переходы</h3>
+        <p>Переезд, развод, потеря, новая глава. Моменты, когда старое уже ушло, а новое ещё не пришло.</p>
+      </div>
+      <div class="question-card">
+        <span class="question-icon">✦</span>
+        <h3>Переезд за границу</h3>
+        <p>Новая страна, новая жизнь. Стоит ли? Что меня ждёт? Как найти себя в чужом месте?</p>
+      </div>
+      <div class="question-card">
+        <span class="question-icon">◯</span>
+        <h3>Повторяющиеся сценарии</h3>
+        <p>Одни и те же ошибки. Одни и те же люди. Одни и те же эмоции. Почему я хожу по кругу?</p>
+      </div>
+    </div>
+    <div class="tarot-note fade-in">
+      Каждый запрос исследуется через разговор и индивидуальный расклад Таро.
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WE WORK ============ -->
+<section class="how-it-works" id="process">
+  <div class="container">
+    <div class="process-header fade-in">
+      <span class="section-label">Как это работает</span>
+      <h2 class="section-title">Три простых шага</h2>
+      <p class="section-subtitle">Без сложных процедур и очных встреч. Всё происходит онлайн — в удобном для вас темпе.</p>
+    </div>
+    <div class="process-steps fade-in">
+      <div class="process-step">
+        <div class="process-step-number">01</div>
+        <div class="process-step-content">
+          <h3>Бесплатное знакомство</h3>
+          <span class="process-step-tag">15 минут</span>
+          <p>Мы знакомимся в WhatsApp или Telegram. Вы коротко рассказываете ситуацию. Я отвечаю на вопросы и мы понимаем, подойдёт ли вам такой формат.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">02</div>
+        <div class="process-step-content">
+          <h3>Индивидуальный разбор</h3>
+          <span class="process-step-tag">Таро-расклад</span>
+          <p>Я самостоятельно работаю с вашим запросом. Делаю расклад, анализирую ситуацию и записываю подробные голосовые комментарии.</p>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-number">03</div>
+        <div class="process-step-content">
+          <h3>Вы получаете ясность</h3>
+          <span class="process-step-tag">Результат</span>
+          <p>Я отправляю фотографии расклада, голосовые сообщения и рекомендации. Вы можете переслушивать их столько раз, сколько потребуется.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header fade-in">
+      <span class="section-label">Отзывы</span>
+      <h2 class="section-title">Что говорят те, кто приходил</h2>
+    </div>
+    <div class="testimonials-grid fade-in">
+      <div class="testimonial-card">
+        <p class="testimonial-text">Пришла с одним вопросом, а ушла с ощущением что меня наконец-то услышали. Juli не пытается убедить — просто показывает то что ты сама не хочешь видеть. Это было непросто, но нужно)</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">С</div>
+          <div>
+            <div class="testimonial-name">София М.</div>
+            <div class="testimonial-location">Санкт-Петербург</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">Я по жизни скептик. Пришла из любопытства, но после разбора впервые поняла что делаю не так. Никакой мистики — просто честный разговор. Работает)</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">М</div>
+          <div>
+            <div class="testimonial-name">Марина К.</div>
+            <div class="testimonial-location">Берлин</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">После сессии будто сбросила рюкзак который тащила годами. Легче сразу не стало, но пошло легче. Впервые почувствовала что есть выбор. Спасибо, Юль 🤍</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">Е</div>
+          <div>
+            <div class="testimonial-name">Елена Р.</div>
+            <div class="testimonial-location">Лиссабон</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">Каждый раз после сессии чувствую будто домой вернулась. Juli не судит, не давит. Просто рядом и помогает разобраться. Для меня это очень много значит.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">И</div>
+          <div>
+            <div class="testimonial-name">Изабелла Ф.</div>
+            <div class="testimonial-location">Москва</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">Обратился к Юлии по рекомендации, тогда стоял вопрос смены работы и переезда. Получилось всё ровно так как она сказала, тогда я в это не поверил, а через пол года реально уволился и сменил место жительства на другую страну. С тех пор регулярно консультируюсь. Рекомендую.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">К</div>
+          <div>
+            <div class="testimonial-name">Константин</div>
+            <div class="testimonial-location">Екатеринбург</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSULTATIONS ============ -->
+<section class="consultations" id="consultations">
+  <div class="container">
+    <div class="consultations-header fade-in">
+      <span class="section-label">Форматы работы</span>
+      <h2 class="section-title">Выберите подходящий</h2>
+      <p class="section-subtitle">Каждый формат — это индивидуальный подход. Вы получаете фотографии расклада и подробные голосовые сообщения.</p>
+    </div>
+    <div class="consultations-grid fade-in">
+      <!-- Card 1: Free intro -->
+      <div class="consultation-card">
+        <h3>Бесплатное знакомство</h3>
+        <div class="price">0 ₽</div>
+        <div class="price-note">15 минут</div>
+        <ul class="features">
+          <li>Короткий разговор в мессенджере</li>
+          <li>Узнаю ваш запрос</li>
+          <li>Отвечу на вопросы</li>
+          <li>Поймём, подходит ли формат</li>
+        </ul>
+        <a href="https://wa.me/5548988634141?text=Привет%2C%20Juli!%20Хочу%20познакомиться%20и%20узнать%20про%20консультацию" class="btn btn-gold-outline" target="_blank">Записаться</a>
+      </div>
+      <!-- Card 2: Main (featured) -->
+      <div class="consultation-card featured">
+        <h3>Индивидуальный разбор</h3>
+        <div class="price">от 3 000 ₽</div>
+        <div class="price-note">Основной формат</div>
+        <ul class="features">
+          <li>Индивидуальный расклад Таро</li>
+          <li>Фотографии карт</li>
+          <li>Подробные голосовые сообщения</li>
+          <li>Разбор ситуации и рекомендации</li>
+          <li>Можно переслушивать</li>
+        </ul>
+        <a href="https://wa.me/5548988634141?text=Привет%2C%20Juli!%20Хочу%20записаться%20на%20индивидуальный%20разбор" class="btn btn-gold" target="_blank">Записаться</a>
+      </div>
+      <!-- Card 3: Personal guidance -->
+      <div class="consultation-card">
+        <h3>Личное сопровождение</h3>
+        <div class="price">от 12 000 ₽</div>
+        <div class="price-note">в месяц</div>
+        <ul class="features">
+          <li>Регулярные разборы</li>
+          <li>Поддержка в период перемен</li>
+          <li>Возможность обращаться по мере вопросов</li>
+          <li>Условия обсуждаются индивидуально</li>
+        </ul>
+        <a href="https://wa.me/5548988634141?text=Привет%2C%20Juli!%20Хочу%20узнать%20про%20личное%20сопровождение" class="btn btn-gold-outline" target="_blank">Узнать больше</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIVIDER ============ -->
+<section class="divider">
+  <div class="divider-inner">
+    <div class="divider-line"></div>
+    <div class="divider-ornament">✦</div>
+    <div class="divider-line"></div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="booking-content fade-in">
+      <span class="section-label">Запись</span>
+      <h2 class="section-title">Давайте найдём время для разговора</h2>
+      <p class="section-subtitle">Напишите мне в любой удобный мессенджер — коротко, своими словами. Я отвечу, и мы найдём удобное время. Без обязательств, без давления.</p>
+      <div class="booking-channels">
+        <a href="https://wa.me/5548988634141?text=Привет%2C%20Juli!%20Хочу%20записаться%20на%20консультацию" class="btn btn-gold-outline" target="_blank">WhatsApp</a>
+        <a href="https://t.me/+5548988634141" class="btn btn-gold-outline" target="_blank">Telegram</a>
+      </div>
+      <p class="booking-note">Обычно отвечаю в течение 2–4 часов</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="container">
+    <div class="final-grid fade-in">
+      <div class="final-image">
+        <img src="images/juli-portrait-blazer.jpg" alt="Juli — портрет">
+      </div>
+      <div>
+        <div class="final-message">Вы не обязаны разбираться во всём <em>в одиночку.</em></div>
+        <p class="final-sub">Иногда достаточно одного честного разговора, чтобы увидеть ситуацию чуть яснее.</p>
+        <a href="https://wa.me/5548988634141?text=Привет%2C%20Juli!%20Хочу%20записаться%20на%20консультацию" class="btn btn-gold">Записаться на разговор</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">Juli Tarot</div>
+    <div class="footer-tagline">Таро как инструмент ясности</div>
+    <div class="footer-links">
+      <a href="https://wa.me/5548988634141" target="_blank">WhatsApp</a>
+      <a href="https://t.me/+5548988634141" target="_blank">Telegram</a>
+      <a href="tel:+5548988634141">+55 48 9886-34141</a>
+    </div>
+    <div class="footer-copy">© 2026 Juli. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  const navBtn = document.getElementById('navBtn');
+  const navLinks = document.getElementById('navLinks');
+  navBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    navBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navBtn.textContent = '☰';
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
 </body>
 </html>
-
